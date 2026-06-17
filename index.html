@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercado de Gelato no Brasil — Overview e Oportunidades</title>
+<style>
+  :root {
+    --azul-escuro: #1a2b4c;
+    --azul: #2c4a7c;
+    --dourado: #c9a14a;
+    --cinza-claro: #f5f6f8;
+    --cinza-borda: #dfe3ea;
+    --texto: #2b2f36;
+    --verde: #2e7d4f;
+    --vermelho: #b3473a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: var(--texto);
+    line-height: 1.6;
+    margin: 0;
+    background: #ffffff;
+    font-size: 15px;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+  header.doc-header {
+    border-bottom: 4px solid var(--dourado);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  header.doc-header .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    color: var(--dourado);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  header.doc-header h1 {
+    font-size: 32px;
+    color: var(--azul-escuro);
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+  header.doc-header p.subtitle {
+    font-size: 16px;
+    color: #5a6473;
+    margin: 0;
+  }
+  h2 {
+    font-size: 22px;
+    color: var(--azul-escuro);
+    border-left: 5px solid var(--dourado);
+    padding-left: 14px;
+    margin-top: 48px;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-size: 17px;
+    color: var(--azul);
+    margin-top: 28px;
+    margin-bottom: 10px;
+  }
+  p { margin: 0 0 14px; }
+  .lead {
+    font-size: 16px;
+    color: #444;
+  }
+  .stat-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 20px 0 28px;
+  }
+  .stat-card {
+    flex: 1 1 200px;
+    background: var(--cinza-claro);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .stat-card .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--azul-escuro);
+  }
+  .stat-card .stat-label {
+    font-size: 12.5px;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 13.5px;
+  }
+  caption {
+    text-align: left;
+    font-weight: 600;
+    color: var(--azul);
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--cinza-borda);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--azul-escuro);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background: var(--cinza-claro);
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag-core {
+    background: #fdecea;
+    color: var(--vermelho);
+  }
+  .tag-noncore {
+    background: #e8f3ec;
+    color: var(--verde);
+  }
+  .callout {
+    background: #fbf6ea;
+    border-left: 4px solid var(--dourado);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--azul-escuro); }
+  .two-col {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .col {
+    flex: 1 1 380px;
+    background: var(--cinza-claro);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .col h4 {
+    margin-top: 0;
+    color: var(--azul-escuro);
+    font-size: 15px;
+    border-bottom: 2px solid var(--dourado);
+    padding-bottom: 6px;
+  }
+  .col ul { margin: 0; padding-left: 20px; }
+  .col li { margin-bottom: 6px; }
+  .pipeline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 28px;
+  }
+  .pipeline-step {
+    background: var(--azul-escuro);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    flex: 1 1 140px;
+  }
+  .pipeline-step.optional {
+    background: #8a93a6;
+  }
+  .pipeline-arrow {
+    font-size: 18px;
+    color: var(--dourado);
+    font-weight: 700;
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--cinza-borda);
+    font-size: 12px;
+    color: #9aa1ad;
+  }
+  .source-note {
+    font-size: 11.5px;
+    color: #9aa1ad;
+    margin-top: -10px;
+    margin-bottom: 20px;
+  }
+  ul.clean { padding-left: 20px; }
+  ul.clean li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="doc-header">
+    <div class="eyebrow">Análise de Mercado &mdash; Equipamentos para Gelato</div>
+    <h1>O Mercado de Gelato no Brasil</h1>
+    <p class="subtitle">Overview do setor, perfil de gelaterias, oportunidades em food service e panorama de equipamentos de produção</p>
+  </header>
+
+  <!-- SECTION 1: MARKET OVERVIEW -->
+  <h2>1. Overview do Mercado</h2>
+  <p class="lead">O setor de sorvetes e gelatos no Brasil está em expansão consistente, puxado pela premiumização do food service e pela busca por produtos mais naturais, sem conservantes ou corantes artificiais.</p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-value">R$ 7,57 bi</div>
+      <div class="stat-label">Faturamento do setor de gelatos/sorvetes em 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">R$ 11,35 bi</div>
+      <div class="stat-label">Projeção de faturamento até 2033</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">4,6% a.a.</div>
+      <div class="stat-label">Crescimento médio projetado (2025&ndash;2033)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">20%</div>
+      <div class="stat-label">Participação das gelaterias artesanais no faturamento total do setor (ABIS)</div>
+    </div>
+  </div>
+
+  <p>O consumo per capita no Brasil é de aproximadamente <strong>5,4 litros/ano</strong> &mdash; relativamente baixo se comparado a países europeus, o que por si só já indica espaço de crescimento. Entre 2003 e 2016, o consumo total saltou de 685 milhões para 1,1 bilhão de litros, e o setor já ultrapassava R$ 12 bilhões em faturamento total naquele ano (incluindo sorvete industrializado).</p>
+
+  <div class="callout">
+    <strong>O que está puxando o crescimento:</strong> demanda por produtos mais naturais e com menos açúcar, diferenciação no food service (restaurantes, hotéis, cafeterias buscando itens autorais), e a tendência internacional de consumo de gelato como experiência &mdash; não apenas como sobremesa.
+  </div>
+
+  <!-- SECTION 2: GELATERIAS NO BRASIL -->
+  <h2>2. Como é o Mercado de Gelaterias no Brasil</h2>
+  <p>O mercado de gelaterias é majoritariamente <strong>independente</strong>. Embora redes como a Borelli (290+ unidades em 25 estados, faturamento projetado de R$ 500 milhões em 2025) tenham forte visibilidade, elas representam a minoria numérica do setor.</p>
+
+  <div class="two-col">
+    <div class="col">
+      <h4>Perfil 1 &mdash; Gelaterias Independentes</h4>
+      <p>Representam a maioria numérica do mercado. Dentro desse perfil existem dois posicionamentos, mas ambos compartilham a mesma estrutura: negócio único ou pequeno grupo, receita própria, sem padronização de rede.</p>
+      <ul>
+        <li><strong>Autoral / premium:</strong> identidade forte, muitas vezes liderado por chef, foco em ingredientes e diferenciação &mdash; ex.: Davvero (melhor gelateria artesanal de SP, 2025), Biju Mani (melhor sorvete do Brasil, Gelato Festival 2025), Miracolo (fundada em 1999, expandindo de Paraty para SP)</li>
+        <li><strong>Bairro / tradicional:</strong> negócio local consolidado, clientela fiel, muitas vezes décadas de operação &mdash; ex. regional (Uberlândia/MG): Perolatte, Ciò Gelato, Vila di Italia</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>Perfil 2 &mdash; Redes e Franquias</h4>
+      <ul>
+        <li>Maior capital de giro e poder de negociação com fornecedores</li>
+        <li>Padronização de produto, operação e equipamentos entre unidades</li>
+        <li>Maior resiliência em cenários de instabilidade econômica</li>
+        <li>Exemplo: Borelli &mdash; 290+ unidades em 25 estados, faturamento projetado de R$ 500 milhões em 2025</li>
+        <li>Exemplo regional: Gelato Borelli Uberlândia (Uberlândia Shopping e Pátio Landscape)</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Representam a minoria numérica, mas concentram volume e visibilidade de marca. Já o segmento independente segue relevante porque a narrativa de "feito aqui, com receita própria" é um diferencial real que redes não replicam com a mesma credibilidade &mdash; e é justamente esse segmento, mais fragmentado, que tende a ter menor poder de barganha com fornecedores de equipamento já estabelecidos.</p>
+
+  <!-- SECTION 3: EMPRESAS QUE PODEM AGREGAR GELATO -->
+  <h2>3. Empresas que Podem Agregar Gelato ao Portfólio</h2>
+  <p>Além das gelaterias (cujo core business já é o gelato), existe um mercado expressivo de estabelecimentos que podem incorporar gelato artesanal como item adicional do cardápio &mdash; sem que isso exija reestruturar o negócio.</p>
+
+  <table>
+    <caption>Segmentos com potencial para incorporar gelato ao portfólio</caption>
+    <thead>
+      <tr><th>Segmento</th><th>Racional de adoção</th><th>Complexidade da venda</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Restaurantes (pequeno/médio porte)</td>
+        <td>Sobremesa diferenciada, "feito na casa" como argumento de cardápio. Maior volume de estabelecimentos no mercado.</td>
+        <td>Baixa &mdash; decisão simples, não exige conhecimento técnico prévio</td>
+      </tr>
+      <tr>
+        <td>Cafeterias</td>
+        <td>Complementa o cardápio de sobremesas e bebidas geladas, especialmente em climas quentes</td>
+        <td>Baixa a média &mdash; depende de espaço físico e energia disponível</td>
+      </tr>
+      <tr>
+        <td>Lanchonetes / hamburguerias</td>
+        <td>Sobremesa de ticket adicional, atrativo para milkshakes e combos</td>
+        <td>Baixa &mdash; produto de alto giro, fácil de posicionar</td>
+      </tr>
+      <tr>
+        <td>Padarias e confeitarias</td>
+        <td>Já trabalham com produtos gelados/refrigerados; gelato dialoga com o posicionamento premium</td>
+        <td>Média &mdash; pode exigir adaptação de vitrine</td>
+      </tr>
+      <tr>
+        <td>Hotéis e pousadas</td>
+        <td>Diferencial de experiência para hóspedes, especialmente em destinos turísticos</td>
+        <td>Média &mdash; depende de estrutura de cozinha</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>É um mercado viável?</strong> Sim. A grande vantagem desse público é o volume de estabelecimentos e a simplicidade da decisão de compra &mdash; o comprador não precisa entender de gelato, apenas perceber valor agregado ao cardápio. A estratégia recomendada é usar restaurantes/cafeterias para construir base de clientes e casos de uso reais, e posteriormente usar essas referências para abordar gelaterias e empreendedores abrindo negócios no segmento (que são compradores mais qualificados, mas com ciclo de venda mais longo e mais comparação de equipamentos).
+  </div>
+
+  <!-- SECTION 4: MAQUINAS -->
+  <h2>4. Máquinas para Produção de Gelato &mdash; Categorias e Preços</h2>
+  <p>As máquinas do mercado se dividem claramente em dois grupos: equipamentos pensados para <strong>gelaterias</strong> (alto volume, display, operação especializada) e equipamentos voltados para <strong>negócios cujo core business não é o gelato</strong> (restaurantes, cafeterias, lanchonetes), priorizando simplicidade e custo-benefício.</p>
+
+  <h3><span class="tag tag-core">Core business: Gelaterias</span></h3>
+  <p>Equipamentos de maior capacidade, geralmente importados, com foco em volume de produção, display visual e processos integrados (pasteurização + produção).</p>
+
+  <table>
+    <caption>Máquinas voltadas para gelaterias / operações de alto volume</caption>
+    <thead>
+      <tr><th>Equipamento</th><th>Marca / Distribuidor</th><th>Capacidade (Litro/h)</th><th>Faixa de preço</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Easy 3 TTI &mdash; Pastoprodutora compacta de balcão</td>
+        <td>Valmar (Sorvemaq)</td>
+        <td>26 Litros/h</td>
+        <td>R$ 153.362,16</td>
+      </tr>
+      <tr>
+        <td>Easy 4 TTI &mdash; Pastoprodutora compacta de balcão</td>
+        <td>Valmar (Sorvemaq)</td>
+        <td>36 Litros/h</td>
+        <td>R$ 188.416,37</td>
+      </tr>
+      <tr>
+        <td>Snowy 7 M &mdash; Produtora artesanal de gelato</td>
+        <td>Valmar (Sorvemaq)</td>
+        <td>54 Litros/h</td>
+        <td>R$ 192.496,90</td>
+      </tr>
+      <tr>
+        <td>Snowy 12 M &mdash; Produtora artesanal de gelato</td>
+        <td>Valmar (Sorvemaq)</td>
+        <td>90 Litros/h</td>
+        <td>R$ 273.833,61</td>
+      </tr>
+      <tr>
+        <td>Smarty 7 M &mdash; Pastoprodutora (pasteuriza + produz)</td>
+        <td>Valmar (Sorvemaq)</td>
+        <td>60 Litros/h</td>
+        <td>R$ 258.470,01</td>
+      </tr>
+      <tr>
+        <td>GX2 / GX4 &mdash; Produtora com display integrado ("fresh gelato")</td>
+        <td>Frigomat (Top Taylor)</td>
+        <td>GX4: 4 sabores, 12,5 kg/h por cilindro, 352 kg</td>
+        <td>~US$ 15.000 (referência de mercado) &mdash; estimado em <strong>R$ 80.000&ndash;120.000</strong> no Brasil com importação</td>
+      </tr>
+      <tr>
+        <td>Pro 4 &mdash; Produtora de sorvete e açaí artesanal</td>
+        <td>Finamac (nacional)</td>
+        <td>100 Litros/h</td>
+        <td>R$ 43.500,00</td>
+      </tr>
+      <tr>
+        <td>Icecleanp &mdash; Produtora artesanal</td>
+        <td>Finamac (nacional)</td>
+        <td>60 Litros/h</td>
+        <td>R$ 139.500,00</td>
+      </tr>
+      <tr>
+        <td>Valtek DIGI 6/35 &mdash; Produtora artesanal digital</td>
+        <td>Valtek (Sorvemaq)</td>
+        <td>54 Litros/h</td>
+        <td>R$ 178.990,00</td>
+      </tr>
+      <tr>
+        <td>Valtek DIGI 12/75 &mdash; Produtora artesanal digital</td>
+        <td>Valtek (Sorvemaq)</td>
+        <td>102 Litros/h</td>
+        <td>R$ 224.650,00</td>
+      </tr>
+      <tr>
+        <td>Valtek DIGI 27XL/150 &mdash; Produtora artesanal digital</td>
+        <td>Valtek (Sorvemaq)</td>
+        <td>215 Litros/h</td>
+        <td>R$ 459.976,94</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3><span class="tag tag-noncore">Não-core: Restaurantes, cafeterias, lanchonetes</span></h3>
+  <p>Equipamentos compactos, de operação simples, voltados a produção de um sabor por ciclo &mdash; ideais para quem quer agregar "sorvete feito na casa" sem complexidade operacional.</p>
+
+  <table>
+    <caption>Máquinas voltadas para negócios sem gelato como core business</caption>
+    <thead>
+      <tr><th>Equipamento</th><th>Marca / Distribuidor</th><th>Capacidade (Litro/h)</th><th>Faixa de preço</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>FortFrio V30 / V30S &mdash; Produtora</td>
+        <td>FortFrio (Stareli)</td>
+        <td>90 Litros/h</td>
+        <td>R$ 25.230</td>
+      </tr>
+      <tr>
+        <td>Telme Poker</td>
+        <td>Telme (Sorvemaq / Fafrinog)</td>
+        <td>10 l/h gelato (20 l/h granizado), 60 kg, monofásico 230V/1kW</td>
+        <td>R$ 39.990</td>
+      </tr>
+      <tr>
+        <td>FortFrio V5 &mdash; Produtora</td>
+        <td>FortFrio (Stareli)</td>
+        <td>15 Litros/h, mono 110/220V, batedor automático</td>
+        <td>R$ 10.370</td>
+      </tr>
+      <tr>
+        <td>FortFrio V16 &mdash; Produtora</td>
+        <td>FortFrio (Stareli)</td>
+        <td>30 Litros/h</td>
+        <td>R$ 19.650,00</td>
+      </tr>
+      <tr>
+        <td>Speciale 5 &mdash; Produtora (linha premium)</td>
+        <td>FortFrio (Stareli)</td>
+        <td>15 Litros/h</td>
+        <td>R$ 19.374,63</td>
+      </tr>
+      <tr>
+        <td>B32L &mdash; Produtora compacta em inox</td>
+        <td>Sorvetec (Multivisi)</td>
+        <td>22&ndash;32 Litros/h</td>
+        <td>R$ 18.581,36</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="source-note">A Speciale 5 tem a mesma capacidade da V5, mas é uma linha premium: aceita pedaços de frutas e ingredientes adicionais na mistura, o que justifica o ticket mais alto. Já a B32L é uma opção compacta em aço inox com maior capacidade (22&ndash;32 l/h) por um preço próximo ao da V16.</p>
+
+  <p class="source-note">Observação: muitos fabricantes/distribuidores não divulgam preço público (modelo "sob orçamento"), especialmente para equipamentos importados ou de maior porte. Os valores estimados foram derivados de referências de mercado e câmbio aproximado.</p>
+
+  <!-- SECTION 5: ECOSYSTEM -->
+  <h2>5. Equipamentos Necessários para Ter Gelato no Portfólio</h2>
+  <p>Além da máquina produtora, a operação completa depende de outros equipamentos &mdash; o nível de investimento varia conforme o objetivo do negócio.</p>
+
+  <h3>Configuração mínima viável (mix pronto)</h3>
+  <div class="pipeline">
+    <div class="pipeline-step">Produtora<br>(produz o gelato)</div>
+    <div class="pipeline-arrow">&rarr;</div>
+    <div class="pipeline-step">Conservador / Freezer<br>(armazena os potes)</div>
+    <div class="pipeline-arrow">&rarr;</div>
+    <div class="pipeline-step optional">Vitrine Expositora<br>(se vender por sabor)</div>
+  </div>
+  <p>Suficiente para um restaurante, cafeteria ou lanchonete que quer servir gelato próprio sem montar uma operação de gelateria.</p>
+
+  <h3>Operação profissional completa (receita própria do zero)</h3>
+  <div class="pipeline">
+    <div class="pipeline-step">Pasteurizadora<br>(prepara/pasteuriza calda)</div>
+    <div class="pipeline-arrow">&rarr;</div>
+    <div class="pipeline-step">Produtora<br>(congela e bate)</div>
+    <div class="pipeline-arrow">&rarr;</div>
+    <div class="pipeline-step">Ultracongelador<br>(abate temperatura)</div>
+    <div class="pipeline-arrow">&rarr;</div>
+    <div class="pipeline-step">Conservador<br>(armazena)</div>
+    <div class="pipeline-arrow">&rarr;</div>
+    <div class="pipeline-step">Vitrine Expositora<br>(apresentação)</div>
+  </div>
+
+  <div class="two-col">
+    <div class="col">
+      <h4>Pasteurizadora</h4>
+      <p style="margin-bottom:0;">Aquece e resfria a calda de ingredientes para eliminar bactérias antes da produção. Pode ser substituída pelo uso de mix industrializado pronto.</p>
+    </div>
+    <div class="col">
+      <h4>Ultracongelador (abatedor)</h4>
+      <p style="margin-bottom:0;">Congela rapidamente o gelato após a produção, evitando cristais de gelo grandes e preservando a cremosidade. Opcional para baixo volume, recomendado para gelaterias.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Recomendação prática:</strong> para o público de restaurantes/cafeterias/lanchonetes (não-core), o pacote <em>produtora + conservador</em>, operando com mix pronto, já entrega um produto significativamente superior ao sorvete industrializado com investimento e complexidade operacional baixos. A pasteurizadora e o ultracongelador entram apenas quando o cliente quer evoluir para receita própria ou aumentar volume/qualidade.
+  </div>
+
+  <!-- SECTION 6: CONCLUSAO GO/NO-GO -->
+  <h2>6. Conclusão: Go ou No-Go</h2>
+  <p>A avaliação considera o posicionamento atual da Blips: importação de máquinas diversas com foco em <strong>pequenas e médias empresas que costumam não ter acesso facilitado a crédito</strong>. Esse recorte muda o critério de decisão &mdash; a pergunta não é apenas "o mercado de gelato é grande?", mas "esse mercado tem demanda compatível com o nosso modelo de viabilizar equipamento para quem não consegue financiamento tradicional?".</p>
+
+  <div class="two-col">
+    <div class="col">
+      <h4 style="border-bottom-color:var(--verde);">A favor do Go</h4>
+      <ul>
+        <li>Mercado em crescimento consistente (4,6% a.a.), com 20% do faturamento do setor vindo de gelaterias artesanais</li>
+        <li>Faixa de entrada (R$ 10.370 a R$ 39.990) é exatamente o tipo de ticket em que crédito facilitado faz diferença real na decisão de compra de uma PME</li>
+        <li>Público-alvo (restaurantes, cafeterias, lanchonetes de pequeno/médio porte) tem ciclo de venda curto e decisão simples &mdash; alinhado ao perfil de cliente que a Blips já atende em outros setores</li>
+        <li>Concorrência direta (Sorvemaq, Stareli, Finamac) compete por especificação técnica e marca, não por condições de pagamento &mdash; é um espaço pouco disputado nesse ângulo</li>
+        <li>Equipamento de entrada é robusto e de baixa complexidade operacional, reduzindo risco de insatisfação/devolução</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4 style="border-bottom-color:var(--vermelho);">Pontos de atenção</h4>
+      <ul>
+        <li>Assistência técnica é um fator decisivo no setor (Top Taylor, por exemplo, tem 40+ bases técnicas no país) &mdash; sem rede de suporte, equipamento parado vira motivo de inadimplência</li>
+        <li>Oferecer crédito a clientes sem histórico formal implica a Blips assumir parte do risco de inadimplência &mdash; precisa de modelagem própria (entrada, garantias, prazo)</li>
+        <li>Operação com produtora exige planejamento de produção (ciclos de 15&ndash;25 min + congelamento), o que pode gerar fricção pós-venda em clientes sem experiência com gelato</li>
+        <li>Itens de maior ticket (pasteurizadoras, Frigomat GX) não se encaixam no perfil de cliente da Blips e devem ficar fora do escopo inicial</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="border-left-color: var(--verde);">
+    <strong>Veredito: Go condicionado.</strong> O mercado sustenta a entrada, e o recorte de preço (R$ 10&ndash;40 mil) conversa diretamente com o modelo da Blips de viabilizar equipamento para PMEs sem crédito tradicional &mdash; um ângulo de diferenciação que os distribuidores estabelecidos não exploram. A entrada deve começar pelas <strong>produtoras de sabor único</strong> (linha FortFrio V5/V16 ou equivalente) tendo <strong>restaurantes e cafeterias</strong> como porta de entrada, não gelaterias. As condições para o Go funcionar: (1) estruturar uma rede mínima de assistência técnica ou parceria local antes do lançamento, e (2) desenhar a política de crédito/parcelamento com critérios de risco próprios, já que esse é o diferencial central da proposta.
+  </div>
+
+  <footer>
+    Documento elaborado a partir de pesquisa de mercado em fontes públicas (Sorvemaq, Stareli, Finamac, LupaFrio, Top Taylor/Frigomat, ABIS, Fortune Business Insights e veículos de imprensa do setor). Preços sujeitos a alteração por câmbio, frete e condições comerciais de cada distribuidor.
+  </footer>
+
+</div>
+</body>
+</html>
